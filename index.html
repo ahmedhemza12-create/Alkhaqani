@@ -3,109 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>طرب الخاقاني | المجالس الكلاسيكية</title>
+<title>طرب الخاقاني - التطبيق المتكامل</title>
 <meta name="theme-color" content="#0B0B0D">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png.JPEG">
 <link rel="icon" href="icon.png.JPEG">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:'Cairo',system-ui}
-body{margin:0;background:#0B0B0D;color:#F5F0E6;padding-bottom:220px}
+*{box-sizing:border-box;font-family:'Cairo',system-ui;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;padding-bottom:230px;background:#0B0B0D;color:#F5F0E6;transition:background .3s}
+body.theme-home{background:#0B0B0D}
+body.theme-fav{background:#120506}
+body.theme-majalis{background:#0E1A12}
+body.theme-about{background:#F3EAD8}
 .serif{font-family:'Amiri',serif}
-.hero{padding:28px 20px 18px;text-align:center;background:radial-gradient(circle at 50% 0%,#2A2110 0%,#0B0B0D 70%);border-bottom:1px solid #2A2110}
-.hero img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #C9A227;box-shadow:0 0 0 4px #0B0B0D,0 0 0 5px #C9A227,0 15px 40px rgba(201,162,39,.35)}
-.hero h1{font-family:'Amiri',serif;font-size:30px;margin:14px 0 0;line-height:1.2}
+/* شريط علوي ثابت */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;backdrop-filter:blur(12px);background:rgba(11,11,13,.85);border-bottom:1px solid #2A2A2E}
+.topbar.home{background:rgba(11,11,13,.85)}
+.topbar.fav{background:rgba(18,5,6,.9)}
+.topbar.majalis{background:rgba(14,26,18,.9)}
+.topbar.about{background:rgba(243,234,216,.95);color:#2B2110}
+.topbar .logo{display:flex;gap:10px;align-items:center}
+.topbar .logo img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #C9A227}
+.topbar .logo b{font-size:15px;line-height:1}
+.topbar .logo span{font-size:11px;color:#A99F8A}
+.topbar.about .logo span{color:#6B5A3A}
+.topbar .actions button{background:#151517;border:1px solid #2A2A2E;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px}
+/* الصفحات */
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+/* 1 - الرئيسية */
+.hero{padding:22px 20px 10px;text-align:center;background:radial-gradient(circle at 50% 0%,#2A2110 0%,#0B0B0D 70%)}
+.hero img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #C9A227}
+.hero h1{font-family:'Amiri',serif;font-size:30px;margin:10px 0 0}
 .hero h1 span{color:#C9A227}
-.hero p{color:#A99F8A;font-size:13px;margin:6px 0 0}
-.hero .line{width:60px;height:2px;background:#C9A227;margin:14px auto 0}
-.search{margin:16px 16px 0;background:#151517;border:1px solid #2A2A2E;border-radius:999px;display:flex;align-items:center;padding:12px 16px;gap:10px}
+.hero p{color:#A99F8A;font-size:13px;margin:4px 0}
+.search{margin:14px 16px 0;background:#151517;border:1px solid #2A2A2E;border-radius:999px;display:flex;align-items:center;padding:12px 16px;gap:10px}
 .search input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:14px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{white-space:nowrap;background:#151517;border:1px solid #2A2A2E;color:#BDB6A6;padding:9px 18px;border-radius:999px;font-size:13px;cursor:pointer}
-.chips button.active{background:#C9A227;color:#000;font-weight:900;border-color:#C9A227}
-.section-title{padding:16px 16px 4px;display:flex;justify-content:space-between;align-items:center}
-.section-title h2{font-size:16px;margin:0}
-.section-title span{font-size:12px;color:#C9A227}
-.featured{margin:12px 16px;background:linear-gradient(135deg,#1A150A,#0B0B0D);border:1px solid #C9A227;border-radius:22px;padding:16px;display:flex;gap:14px;align-items:center}
-.featured img{width:68px;height:68px;border-radius:16px;object-fit:cover}
-.featured b{font-size:16px}
-.featured span{font-size:12px;color:#A99F8A;display:block;margin-top:3px}
-.featured .play{margin-right:auto;width:48px;height:48px;background:#C9A227;color:#000;border:none;border-radius:50%;font-size:20px;cursor:pointer}
-.q-list{padding:0 16px}
-.q-card{background:#151517;border:1px solid #1F1F22;border-radius:18px;padding:12px;margin:10px 0;display:flex;gap:12px;align-items:center;cursor:pointer}
+.chips button.active{background:#C9A227;color:#000;font-weight:900}
+.featured{margin:12px 16px;background:linear-gradient(135deg,#1A150A,#0B0B0D);border:1px solid #C9A227;border-radius:22px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.featured img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.featured b{font-size:15px}
+.featured span{font-size:12px;color:#A99F8A;display:block}
+.q-card{background:#151517;border:1px solid #1F1F22;border-radius:18px;padding:12px;margin:10px 16px;display:flex;gap:12px;align-items:center;cursor:pointer}
 .q-card.playing{border-color:#C9A227;background:#1D1A10}
-.q-num{width:50px;height:50px;min-width:50px;border-radius:14px;background:#0B0B0D;border:1px solid #2A2A2E;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden}
-.q-num img{width:100%;height:100%;object-fit:cover}
+.q-num{width:50px;height:50px;min-width:50px;border-radius:14px;background:#0B0B0D;border:1px solid #2A2A2E;display:flex;align-items:center;justify-content:center;font-size:20px}
 .q-info{flex:1}
 .q-info b{font-size:14px}
 .q-info span{font-size:12px;color:#A99F8A;display:block;line-height:1.5}
 .q-info .gold{color:#C9A227}
+/* 2 - المفضلة */
+.fav-hero{padding:24px 20px 8px;text-align:center}
+.fav-hero h2{font-family:'Amiri',serif;font-size:30px;color:#FFD6D6;margin:6px 0 0}
+.fav-hero p{color:#D9A3A3;font-size:13px}
+.fav-card{background:rgba(255,255,255,.06);border:1px solid #5A1A22;border-radius:20px;padding:14px;margin:10px 16px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.fav-card b{color:#fff;font-size:15px}
+.fav-card span{font-size:12px;color:#E5B8B8;display:block}
+/* 3 - المجالس */
+.majalis-hero{padding:22px 20px 6px;text-align:center}
+.majalis-hero h2{font-family:'Amiri',serif;font-size:30px;color:#D6E8C8;margin:0}
+.majalis-hero p{color:#9AB88A;font-size:13px}
+.majalis-card{background:#16281B;border:1px solid #2E4A2E;border-radius:22px;padding:16px;margin:12px 16px;cursor:pointer;display:flex;gap:14px;align-items:center}
+.majalis-card .icon{width:54px;height:54px;border-radius:16px;background:#1E3A22;display:flex;align-items:center;justify-content:center;font-size:26px}
+.majalis-card b{font-size:16px;color:#EAF5E0}
+.majalis-card span{font-size:12px;color:#9AB88A;display:block;margin-top:2px}
+/* 4 - عن الملا */
+.about-hero{padding:22px 20px;text-align:center;color:#2B2110}
+.about-hero img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #8B6F2E}
+.about-hero h2{font-family:'Amiri',serif;font-size:28px;margin:10px 0 4px}
+.about-hero p{color:#6B5A3A;line-height:1.8;font-size:14px;margin:0}
+.about-card{background:#fff;border:1px solid #D9C89A;border-radius:20px;padding:16px;margin:12px 16px;color:#2B2110}
+.about-card span{font-size:13px;color:#6B5A3A;line-height:1.8;display:block;margin-top:6px}
+/* عام */
 .card{background:#151517;border:1px solid #1F1F22;border-radius:20px;padding:16px;margin:12px 16px}
 input,select{width:100%;padding:13px;margin-top:8px;border-radius:12px;border:1px solid #2A2A2E;background:#0B0B0D;color:#fff;outline:none}
 .btn-gold{background:#C9A227;color:#000;border:none;padding:14px;border-radius:14px;font-weight:900;width:100%;margin-top:10px;cursor:pointer}
 .btn-dark{background:#0B0B0D;color:#fff;border:1px solid #C9A227;padding:12px;border-radius:14px;font-weight:800;width:100%;margin-top:8px;cursor:pointer}
-.player{position:fixed;bottom:0;left:0;right:0;background:#141412;border-top:1px solid #C9A227;padding:12px 16px 16px;z-index:100;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.6)}
+.btn-green{background:#1E3A22;color:#fff;border:1px solid #4A7A3A;padding:13px;border-radius:14px;font-weight:800;width:100%;margin-top:8px;cursor:pointer}
+.btn-brown{background:#8B6F2E;color:#fff;border:none;padding:13px;border-radius:14px;font-weight:800;width:100%;margin-top:8px;cursor:pointer}
+/* تنقل سفلي جديد */
+.bottom-nav{position:fixed;bottom:172px;left:12px;right:12px;background:#151517;border:1px solid #2A2A2E;display:flex;padding:6px;border-radius:999px;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.bottom-nav button{flex:1;background:none;border:none;color:#A99F8A;font-size:11px;cursor:pointer;padding:8px 2px;border-radius:999px;transition:.2s}
+.bottom-nav button.active{color:#000;background:#C9A227;font-weight:900}
+.bottom-nav button span{font-size:18px;display:block}
+.bottom-nav button small{font-size:10px;display:block}
+/* مشغل */
+.player{position:fixed;bottom:0;left:0;right:0;background:#141412;border-top:1px solid #C9A227;padding:12px 16px 16px;z-index:100;border-radius:22px 22px 0 0}
 .player-top{display:flex;gap:12px;align-items:center}
 .player-top img{width:56px;height:56px;border-radius:14px;object-fit:cover;border:1px solid #C9A227}
-.player-top .t{flex:1}
-.player-top .t b{font-size:15px;display:block}
+.player-top .t{flex:1;min-width:0}
+.player-top .t b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player-top .t span{font-size:12px;color:#A99F8A}
 .progress{height:4px;background:#2A2A2E;border-radius:10px;margin:12px 0 6px;cursor:pointer;overflow:hidden}
 .progress-bar{height:100%;background:#C9A227;width:0%}
 .time{display:flex;justify-content:space-between;font-size:11px;color:#A99F8A}
 .controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:8px}
 .controls button{background:none;border:none;color:#F5F0E6;font-size:22px;cursor:pointer}
-.controls .play{width:56px;height:56px;background:#C9A227;color:#000;border-radius:50%;font-size:24px;box-shadow:0 8px 20px rgba(201,162,39,.4)}
+.controls .play{width:56px;height:56px;background:#C9A227;color:#000;border-radius:50%;font-size:24px}
 .controls .active{color:#C9A227}
 .mini-row{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
 .mini-row button{background:#0B0B0D;border:1px solid #2A2A2E;color:#BDB6A6;padding:7px 12px;border-radius:999px;font-size:11px;cursor:pointer}
-.mini-row button.active{background:#C9A227;color:#000}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
 .modal-box{background:#151517;width:100%;max-width:540px;border-radius:26px 26px 0 0;padding:20px;max-height:88vh;overflow-y:auto;border-top:2px solid #C9A227}
 .lyrics{white-space:pre-line;line-height:2.1;font-size:17px;font-family:'Amiri',serif;text-align:center;color:#F5F0E6;background:#0B0B0D;border-radius:16px;padding:18px;margin-top:12px}
-.bottom{position:fixed;bottom:170px;left:16px;right:16px;background:#151517;border:1px solid #2A2A2E;display:flex;justify-content:space-around;padding:8px;border-radius:999px;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.bottom button{background:none;border:none;color:#A99F8A;font-size:11px;cursor:pointer;min-width:64px;padding:8px;border-radius:999px}
-.bottom button.active{color:#000;background:#C9A227;font-weight:900}
-.bottom button span{font-size:18px;display:block}
-.page{display:none}.page.active{display:block}
-.badge{background:#1D1A10;color:#C9A227;font-size:11px;padding:5px 12px;border-radius:999px;border:1px solid #C9A227;display:inline-block}
 </style>
 </head>
-<body>
+<body class="theme-home">
 
+<div class="topbar" id="topbar">
+<div class="logo"><img src="icon.png.JPEG"><div><b id="topTitle">طرب الخاقاني</b><br><span id="topSub">مجالس كلاسيكية</span></div></div>
+<div class="actions"><button onclick="openAdd()">➕</button><button onclick="goHome()">🏠</button></div>
+</div>
+
+<!-- الرئيسية -->
 <div id="page-home" class="page active">
-<div class="hero"><img src="icon.png.JPEG"><h1>مجالس <span>الخاقاني</span></h1><p>محمد باقر الخاقاني • البصرة • حسينية غريب طوس</p><div class="line"></div><p style="margin-top:10px;color:#C9A227;font-weight:700">النسخة الكلاسيكية الحديثة</p></div>
+<div class="hero"><img src="icon.png.JPEG"><h1>مجالس <span>الخاقاني</span></h1><p>محمد باقر الخاقاني • البصرة • غريب طوس</p></div>
 <div class="search"><span>🔍</span><input id="searchInput" placeholder="ابحث عن قصيدة..." oninput="render()"><span onclick="openAdd()" style="cursor:pointer">➕</span></div>
-<div class="chips">
-<button class="active" onclick="setFilter('all',this)">الكل</button>
-<button onclick="setFilter('محرم',this)">محرم</button>
-<button onclick="setFilter('الاربعين',this)">الاربعين</button>
-<button onclick="setFilter('شور',this)">شور</button>
-<button onclick="setFilter('فاطمية',this)">فاطمية</button>
-<button onclick="setFilter('fav',this)">❤️ المفضلة</button>
-<button onclick="setFilter('downloaded',this)">⬇️ المحملة</button>
-</div>
-<div class="section-title"><h2>القصيدة المميزة اليوم</h2><span>الاكثر استماعاً</span></div>
-<div class="featured" onclick="playSong(1)"><img src="icon.png.JPEG"><div><b>ما ادري تروح</b><span>كرار المحمداوي • محرم 1448</span><span style="color:#C9A227">▶️ تشغيل الآن</span></div><button class="play">▶</button></div>
+<div class="chips"><button class="active" onclick="setFilter('all',this)">الكل</button><button onclick="setFilter('محرم',this)">محرم</button><button onclick="setFilter('الاربعين',this)">الاربعين</button><button onclick="setFilter('شور',this)">شور</button><button onclick="setFilter('فاطمية',this)">فاطمية</button><button onclick="setFilter('fav',this)">❤️ المفضلة</button><button onclick="setFilter('downloaded',this)">⬇️ المحملة</button></div>
+<div style="padding:12px 16px 0;display:flex;justify-content:space-between"><b>القصيدة المميزة</b><span style="color:#C9A227;font-size:12px">الاكثر استماعاً</span></div>
+<div class="featured" onclick="playSong(1)"><img src="icon.png.JPEG"><div><b>ما ادري تروح</b><span>كرار المحمداوي • محرم 1448</span><span style="color:#C9A227">▶️ تشغيل الآن</span></div><button style="margin-right:auto;width:48px;height:48px;background:#C9A227;border:none;border-radius:50%;font-size:20px">▶</button></div>
 <div style="padding:0 16px;display:flex;gap:8px"><button class="btn-dark" style="flex:1;margin:0" onclick="playAll(false)">▶️ تشغيل الكل</button><button class="btn-dark" style="flex:1;margin:0" onclick="playAll(true)">🔀 عشوائي</button></div>
-<div class="section-title"><h2>جميع القصائد</h2><span id="count"></span></div>
-<div class="q-list" id="list"></div>
+<div style="padding:12px 16px 0;display:flex;justify-content:space-between"><b>جميع القصائد</b><span id="count" style="color:#C9A227;font-size:12px"></span></div>
+<div id="list"></div>
 </div>
 
-<div id="page-fav" class="page"><div style="padding:22px 16px 0;text-align:center"><h2 class="serif" style="font-size:26px;margin:0">المفضلة</h2><p style="color:#A99F8A;font-size:13px">قصائدك التي اخترتها بقلبك</p></div><div id="favList" style="padding:0 16px"></div></div>
-<div id="page-playlist" class="page"><div style="padding:22px 16px 0;text-align:center"><h2 class="serif" style="font-size:26px;margin:0">المجالس</h2><p style="color:#A99F8A;font-size:13px">قوائم تشغيل كلاسيكية</p></div><div class="card" onclick="setFilter('محرم');showPage('home',document.querySelectorAll('.bottom button')[0])"><b>🏴 مجلس محرم كامل</b><br><span style="color:#A99F8A;font-size:13px">كل قصائد محرم الحرام</span></div><div class="card" onclick="setFilter('شور');showPage('home',document.querySelectorAll('.bottom button')[0])"><b>🔥 مجلس الشور</b><br><span style="color:#A99F8A;font-size:13px">قصائد الشور الحماسية</span></div><div class="card" onclick="setFilter('fav');showPage('home',document.querySelectorAll('.bottom button')[0])"><b>❤️ مجلسی الخاص</b><br><span style="color:#A99F8A;font-size:13px">اللي حفظتها بالقلب</span></div><div class="card"><b>➕ ارفع قصيدة MP3</b><br><span style="color:#A99F8A;font-size:13px">ارفع ملف MP3 ويشتغل بدون نت وبالخلفية</span><button class="btn-gold" onclick="openAdd()">ارفع ملف MP3</button></div></div>
-<div id="page-about" class="page"><div style="padding:22px 16px;text-align:center"><img src="icon.png.JPEG" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #C9A227"><h2 class="serif" style="font-size:26px">محمد باقر الخاقاني</h2><p style="color:#A99F8A;line-height:1.8;font-size:14px">رادود حسيني من البصرة<br>حسينية غريب طوس عليه السلام<br>اكثر من 1000 مقطع و 181 اصدار</p><span class="badge">البصرة • العراق</span><button class="btn-gold" onclick="window.open('https://www.youtube.com/@MajalesAlKhaqani','_blank')">▶️ يوتيوب الرسمي</button><button class="btn-dark" onclick="window.open('https://t.me/MajalesAlKhaqani','_blank')">📩 تليجرام الرسمي</button></div></div>
-
-<div class="bottom">
-<button class="active" onclick="showPage('home',this)"><span>🏠</span>الرئيسية</button>
-<button onclick="showPage('fav',this)"><span>❤️</span>المفضلة</button>
-<button onclick="showPage('playlist',this)"><span>📋</span>المجالس</button>
-<button onclick="showPage('about',this)"><span>ℹ️</span>عن الملا</button>
+<!-- المفضلة -->
+<div id="page-fav" class="page">
+<div class="fav-hero"><div style="font-size:46px">❤️</div><h2>مجلس القلب</h2><p>قصائدك التي اخترتها بقلبك</p></div>
+<div style="padding:0 16px"><button class="btn-gold" onclick="playAllFav()">▶️ شغل كل المفضلة</button></div>
+<div id="favList"></div>
 </div>
 
+<!-- المجالس -->
+<div id="page-playlist" class="page">
+<div class="majalis-hero"><div style="font-size:38px">🕌</div><h2>المجالس</h2><p>قوائم تشغيل مرتبة لكل مناسبة</p></div>
+<div class="majalis-card" onclick="goToCategory('محرم')"><div class="icon">🏴</div><div><b>مجلس محرم كامل</b><span>كل قصائد محرم الحرام</span></div><span style="margin-right:auto;color:#9AB88A">›</span></div>
+<div class="majalis-card" onclick="goToCategory('شور')"><div class="icon">🔥</div><div><b>مجلس الشور</b><span>قصائد الشور الحماسية</span></div><span style="margin-right:auto;color:#9AB88A">›</span></div>
+<div class="majalis-card" onclick="goToCategory('الاربعين')"><div class="icon">🚶</div><div><b>مجلس الاربعين</b><span>قصائد المشاية</span></div><span style="margin-right:auto;color:#9AB88A">›</span></div>
+<div class="majalis-card" onclick="goToCategory('فاطمية')"><div class="icon">🌹</div><div><b>مجلس الفاطمية</b><span>قصائد الزهراء عليها السلام</span></div><span style="margin-right:auto;color:#9AB88A">›</span></div>
+<div class="card" style="background:#16281B;border-color:#2E4A2E"><b style="color:#EAF5E0">➕ ارفع قصيدة MP3</b><br><span style="color:#9AB88A;font-size:13px">ارفع ملف MP3 ويشتغل بدون نت</span><button class="btn-green" onclick="openAdd()">ارفع ملف MP3</button></div>
+</div>
+
+<!-- عن الملا -->
+<div id="page-about" class="page">
+<div class="about-hero"><img src="icon.png.JPEG"><h2>محمد باقر الخاقاني</h2><p>رادود حسيني من البصرة<br>حسينية غريب طوس عليه السلام</p></div>
+<div class="about-card"><b>📜 السيرة</b><span>اكثر من 1000 مقطع و 181 اصدار.<br>اشهر القصائد: ما ادري تروح، بالزهراء توسلت وجيتك، مملوك الحسين، سالفتي نحيب.</span></div>
+<div class="about-card"><b>📍 العنوان</b><span>البصرة - العراق<br>حسينية غريب طوس عليه السلام</span></div>
+<div style="padding:0 16px 20px"><button class="btn-brown" onclick="window.open('https://www.youtube.com/@MajalesAlKhaqani','_blank')">▶️ يوتيوب الرسمي</button><button class="btn-brown" style="background:#2B2110" onclick="window.open('https://t.me/MajalesAlKhaqani','_blank')">📩 تليجرام الرسمي</button></div>
+</div>
+
+<!-- التنقل المتكامل - ثابت -->
+<nav class="bottom-nav" id="bottomNav">
+<button data-page="home" class="active" onclick="navigate('home',this)"><span>🏠</span><small>الرئيسية</small></button>
+<button data-page="fav" onclick="navigate('fav',this)"><span>❤️</span><small>المفضلة</small><small id="favCount" style="color:#C9A227;font-weight:800"></small></button>
+<button data-page="playlist" onclick="navigate('playlist',this)"><span>📋</span><small>المجالس</small></button>
+<button data-page="about" onclick="navigate('about',this)"><span>ℹ️</span><small>عن الملا</small></button>
+</nav>
+
+<!-- المشغل -->
 <div class="player">
 <div class="player-top"><img id="pImg" src="icon.png.JPEG"><div class="t"><b id="pTitle">اختار قصيدة حتى تبدي المجلس</b><span id="pSub">محمد باقر الخاقاني • طرب كلاسيكي</span></div><button style="background:none;border:none;font-size:22px;cursor:pointer" id="pFav" onclick="toggleFavCurrent()">🤍</button></div>
 <div class="progress" onclick="seek(event)"><div class="progress-bar" id="pBar"></div></div>
@@ -114,22 +175,22 @@ input,select{width:100%;padding:13px;margin-top:8px;border-radius:12px;border:1p
 <div class="mini-row"><button id="speedBtn" onclick="changeSpeed()">سرعة 1x</button><button onclick="openDetail(currentId)">📖 الكلمات</button><button onclick="shareCurrent()">📤 مشاركة</button><button onclick="downloadCurrent()">⬇️ تحميل</button></div>
 </div>
 
-<div id="detailModal" class="modal" onclick="if(event.target==this) closeDetail()"><div class="modal-box"><div style="display:flex;justify-content:space-between"><h3 id="dTitle" style="margin:0" class="serif">القصيدة</h3><button onclick="closeDetail()" style="background:none;border:none;color:#fff;font-size:20px">✕</button></div><div id="dMeta" style="color:#A99F8A;font-size:13px;margin-top:6px"></div><div id="dLyrics" class="lyrics"></div><button class="btn-gold" onclick="playFromDetail()">▶️ تشغيل القصيدة</button></div></div>
-<div id="addModal" class="modal" onclick="if(event.target==this) closeAdd()"><div class="modal-box"><h3>➕ اضف قصيدة MP3</h3><p style="color:#A99F8A;font-size:13px">ارفع ملف MP3 من تلفونك، راح ينحفظ ويشتغل بدون نت</p><label style="display:block;text-align:center;background:#0B0B0D;border:1px dashed #C9A227;color:#C9A227;padding:14px;border-radius:14px;font-weight:800;cursor:pointer">🎵 اختار ملف MP3<input type="file" id="mp3File" accept="audio/*" style="display:none" onchange="handleMP3(this)"></label><input id="nTitle" placeholder="اسم القصيدة *"><input id="nPoet" placeholder="اسم الشاعر"><select id="nCat"><option>محرم</option><option>الاربعين</option><option>شور</option><option>فاطمية</option></select><input id="nLyrics" placeholder="كلمات القصيدة..."><button class="btn-gold" onclick="addNew()">💾 حفظ</button><div id="addMsg" style="text-align:center;color:#C9A227;margin-top:8px"></div></div></div>
+<div id="detailModal" class="modal" onclick="if(event.target==this) closeDetail()"><div class="modal-box"><div style="display:flex;justify-content:space-between"><h3 id="dTitle" style="margin:0" class="serif">القصيدة</h3><button onclick="closeDetail()" style="background:none;border:none;color:#fff;font-size:20px">✕</button></div><div id="dMeta" style="color:#A99F8A;font-size:13px;margin-top:6px"></div><div id="dLyrics" class="lyrics"></div><button class="btn-gold" onclick="playFromDetail()">▶️ تشغيل القصيدة</button><button class="btn-dark" onclick="closeDetail();navigate('home')">↩️ رجوع للرئيسية</button></div></div>
+<div id="addModal" class="modal" onclick="if(event.target==this) closeAdd()"><div class="modal-box"><h3>➕ اضف قصيدة MP3</h3><label style="display:block;text-align:center;background:#0B0B0D;border:1px dashed #C9A227;color:#C9A227;padding:14px;border-radius:14px;font-weight:800;cursor:pointer">🎵 اختار ملف MP3<input type="file" id="mp3File" accept="audio/*" style="display:none" onchange="handleMP3(this)"></label><input id="nTitle" placeholder="اسم القصيدة *"><input id="nPoet" placeholder="اسم الشاعر"><select id="nCat"><option>محرم</option><option>الاربعين</option><option>شور</option><option>فاطمية</option></select><input id="nLyrics" placeholder="كلمات القصيدة..."><button class="btn-gold" onclick="addNew()">💾 حفظ</button><div id="addMsg" style="text-align:center;color:#C9A227;margin-top:8px"></div></div></div>
 
 <audio id="audio" preload="metadata"></audio>
 <script>
 let defaultQasaid=[
-{id:1,title:"ما ادري تروح",poet:"كرار المحمداوي",cat:"محرم",year:"محرم 1448",lyrics:"ما ادري تروح .. وتنهجر داري\nوابقى وي ناري .. التچوي بضلوعي\nما ادري تروح .. وانا بغيابك\nاگعد ببابك .. سلوتي دموعي",audio:""},
-{id:2,title:"بالزهراء توسلت وجيتك",poet:"د. احمد ماجد الكلابي",cat:"محرم",year:"محرم 1448 - البصرة",lyrics:"بالزهراء توسلت وجيتك\nيا حسين .. دخيلك",audio:""},
-{id:3,title:"مملوك الحسين",poet:"ميرزا عادل الاشكناني",cat:"محرم",year:"2024",lyrics:"الناس على دين ملوكهم\nوأنا مملوك الحسين\nقلبي وعقلي للحسين\nديني ودنياي الحسين",audio:""},
-{id:4,title:"سالفتي نحيب",poet:"احمد الهلباوي",cat:"شور",year:"محرم",lyrics:"سالفتي نحيب ودموعي ضعن\nمحبوبي غريب وملكني وطن",audio:""},
-{id:5,title:"قصة الاكبر",poet:"احمد الهلباوي",cat:"محرم",year:"عاشوراء",lyrics:"لزمت اعله الگلب بيدي\nنزل للمعركه وليدي واخافن ينولي\nعلي .. علي",audio:""},
-{id:6,title:"فعليك البكاء",poet:"احمد الهلباوي",cat:"محرم",year:"محرم",lyrics:"هذا من الله عهد ما بي خلاف\nبمجلس الزهرة انعلن",audio:""},
+{id:1,title:"ما ادري تروح",poet:"كرار المحمداوي",cat:"محرم",year:"محرم 1448",lyrics:"ما ادري تروح .. وتنهجر داري\nوابقى وي ناري .. التچوي بضلوعي",audio:""},
+{id:2,title:"بالزهراء توسلت وجيتك",poet:"د. احمد ماجد الكلابي",cat:"محرم",year:"محرم 1448",lyrics:"بالزهراء توسلت وجيتك\nيا حسين .. دخيلك",audio:""},
+{id:3,title:"مملوك الحسين",poet:"ميرزا عادل الاشكناني",cat:"محرم",year:"2024",lyrics:"الناس على دين ملوكهم\nوأنا مملوك الحسين",audio:""},
+{id:4,title:"سالفتي نحيب",poet:"احمد الهلباوي",cat:"شور",year:"محرم",lyrics:"سالفتي نحيب ودموعي ضعن",audio:""},
+{id:5,title:"قصة الاكبر",poet:"احمد الهلباوي",cat:"محرم",year:"عاشوراء",lyrics:"لزمت اعله الگلب بيدي\nنزل للمعركه وليدي",audio:""},
+{id:6,title:"فعليك البكاء",poet:"احمد الهلباوي",cat:"محرم",year:"محرم",lyrics:"هذا من الله عهد ما بي خلاف",audio:""},
 {id:7,title:"راح الظعن",poet:"احمد الهلباوي",cat:"الاربعين",year:"الاربعين",lyrics:"راح الضعن وراح كلشي ويا عزيز",audio:""},
-{id:8,title:"اهلي سموني رقية",poet:"احمد الهلباوي",cat:"محرم",year:"محرم",lyrics:"انه من طيحت خيمنه\nواسمعت چلمه سبيه\nاهلي سموني رقيه",audio:""},
+{id:8,title:"اهلي سموني رقية",poet:"احمد الهلباوي",cat:"محرم",year:"محرم",lyrics:"انه من طيحت خيمنه\nاهلي سموني رقيه",audio:""},
 {id:9,title:"يهل عالم",poet:"ابو احمد الخيگاني",cat:"شور",year:"محرم",lyrics:"يهل عالم .. انه ابني رميه لگيته",audio:""},
-{id:10,title:"اقدس شريعة",poet:"احمد الهلباوي",cat:"فاطمية",year:"فاطمية",lyrics:"نشر الظُلامه .. لضلع الوديعه\nاقدس شريعه .. ولبس السواد",audio:""},
+{id:10,title:"اقدس شريعة",poet:"احمد الهلباوي",cat:"فاطمية",year:"فاطمية",lyrics:"نشر الظُلامه .. لضلع الوديعه",audio:""},
 {id:11,title:"عبد للكافل",poet:"احمد الهلباوي",cat:"محرم",year:"محرم",lyrics:"بحياتي الغايه .. عبد للكافل",audio:""},
 {id:12,title:"سر دمعتي",poet:"احمد الهلباوي",cat:"شور",year:"2021",lyrics:"سر دمعتي .. يا حسين",audio:""},
 {id:13,title:"كريمة الخلائق",poet:"احمد الهلباوي",cat:"محرم",year:"محرم 1448",lyrics:"كريمة الخلائق .. يا رقية",audio:""},
@@ -155,13 +216,46 @@ let saved=JSON.parse(localStorage.getItem('khaqani_extra')||'[]');
 let all=[...defaultQasaid,...saved];
 let favs=JSON.parse(localStorage.getItem('khaqani_favs')||'[]');
 let downloaded=JSON.parse(localStorage.getItem('khaqani_dl')||'[]');
-let filter='all'; let currentId=null, isShuffle=false, isRepeat=false, speed=1, tempAudio='';
+let filter='all'; let currentPage='home'; let currentId=null, isShuffle=false, isRepeat=false, speed=1, tempAudio='';
 let audio=document.getElementById('audio');
 function fmt(s){ if(!isFinite(s)) return '0:00'; s=Math.floor(s); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+// ===== التنقل المتكامل - الاصلاح الرئيسي =====
+function navigate(page,btn){
+  currentPage=page;
+  // 1 - اخفي كل الصفحات
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  // 2 - حدث ازرار التنقل
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
+  let activeBtn = btn || document.querySelector(`.bottom-nav button[data-page="${page}"]`);
+  if(activeBtn) activeBtn.classList.add('active');
+  // 3 - بدل ثيم الجسم والشريط العلوي
+  document.body.className='theme-'+page;
+  let topbar=document.getElementById('topbar');
+  topbar.className='topbar '+page;
+  let titles={home:['طرب الخاقاني','مجالس كلاسيكية'],fav:['مجلس القلب','المفضلة • عنابي'],playlist:['المجالس','قوائم تشغيل'],about:['عن الملا','السيرة والتواصل']};
+  document.getElementById('topTitle').innerText=titles[page][0];
+  document.getElementById('topSub').innerText=titles[page][1];
+  // 4 - ارجع لفوك
+  window.scrollTo({top:0,behavior:'smooth'});
+  // 5 - حدث القوائم اذا دخلت مفضلة
+  if(page==='fav') render();
+  // 6 - حفظ اخر صفحة حتى من ترجع للتطبيق يرجع لنفس المكان
+  try{localStorage.setItem('khaqani_last_page',page);}catch(e){}
+}
+function goHome(){ navigate('home'); }
+function goToCategory(cat){
+  // من المجالس للرئيسية مع فلتر - بدون ما يضيع التنقل
+  filter=cat;
+  document.querySelectorAll('.chips button').forEach(b=>{ b.classList.toggle('active', b.textContent.trim()===cat || (cat==='محرم'&&b.textContent.trim()==='محرم')); });
+  render();
+  navigate('home');
+  setTimeout(()=>{ document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('active')); let btns=[...document.querySelectorAll('.chips button')]; let f=btns.find(b=>b.textContent.includes(cat)); if(f) f.classList.add('active'); },50);
+}
 function setFilter(f,btn){ filter=f; document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); render(); }
 function getFiltered(){ let q=document.getElementById('searchInput').value.trim(); let list=all; if(filter==='fav') list=list.filter(x=>favs.includes(x.id)); else if(filter==='downloaded') list=list.filter(x=>downloaded.includes(x.id)); else if(filter!=='all') list=list.filter(x=>x.cat===filter); if(q) list=list.filter(x=>x.title.includes(q)||x.poet.includes(q)); return list; }
-function render(){ let list=getFiltered(); document.getElementById('count').innerText=list.length+' قصيدة'; document.getElementById('list').innerHTML=list.map(x=>{ let isCur=x.id===currentId; return `<div class="q-card ${isCur?'playing':''}" onclick="playSong(${x.id})"><div class="q-num">${isCur?'🎶':'🎤'}</div><div class="q-info"><b>${x.title}</b><span>الشاعر: ${x.poet} • ${x.cat}</span><span class="gold">${x.audio?'🎵 MP3 جاهز • تشغيل بالخلفية':'▶️ يوتيوب / ارفع MP3'}</span></div><div style="font-size:20px" onclick="event.stopPropagation();toggleFav(${x.id})">${favs.includes(x.id)?'❤️':'🤍'}</div></div>`;}).join('')||"<div class='card' style='text-align:center;color:#A99F8A'>ما لگينا قصيدة</div>"; let favList=all.filter(x=>favs.includes(x.id)); document.getElementById('favList').innerHTML=favList.length?favList.map(x=>`<div class="q-card" onclick="playSong(${x.id})"><div class="q-num">❤️</div><div class="q-info"><b>${x.title}</b><span>${x.poet} • ${x.cat}</span></div></div>`).join(''):"<div class='card' style='text-align:center;color:#A99F8A'>ما عندك مفضلة بعد</div>"; }
-function playSong(id){ let idx=all.findIndex(x=>x.id===id); if(idx===-1) return; currentId=id; let s=all[idx]; document.getElementById('pTitle').innerText=s.title; document.getElementById('pSub').innerText='الشاعر: '+s.poet+' • '+s.cat; document.getElementById('pFav').innerText=favs.includes(id)?'❤️':'🤍'; if(s.audio){ audio.src=s.audio; audio.play(); document.getElementById('btnPlay').innerText='⏸️'; } else { if(confirm('هاي القصيدة ما بيها ملف MP3 بعد.\nتريد تسمعها على يوتيوب الرسمي؟')){ window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(s.title+' محمد باقر الخاقاني'),'_blank'); } } render(); }
+function render(){ let list=getFiltered(); document.getElementById('count').innerText=list.length+' قصيدة'; document.getElementById('list').innerHTML=list.map(x=>{ let isCur=x.id===currentId; return `<div class="q-card ${isCur?'playing':''}" onclick="playSong(${x.id})"><div class="q-num">${isCur?'🎶':'🎤'}</div><div class="q-info"><b>${x.title}</b><span>الشاعر: ${x.poet} • ${x.cat}</span><span class="gold">${x.audio?'🎵 MP3 جاهز':'▶️ يوتيوب / ارفع MP3'}</span></div><div style="font-size:20px" onclick="event.stopPropagation();toggleFav(${x.id})">${favs.includes(x.id)?'❤️':'🤍'}</div></div>`;}).join('')||"<div class='card' style='text-align:center;color:#A99F8A'>ما لگينا قصيدة</div>"; let favList=all.filter(x=>favs.includes(x.id)); document.getElementById('favCount').innerText=favList.length?favList.length:''; document.getElementById('favList').innerHTML=favList.length?favList.map(x=>`<div class="fav-card" onclick="playSong(${x.id})"><div style="font-size:24px">❤️</div><div style="flex:1"><b>${x.title}</b><span>${x.poet} • ${x.cat}</span></div><span>▶️</span></div>`).join(''):"<div class='card' style='background:rgba(255,255,255,.06);border-color:#5A1A22;text-align:center;color:#E5B8B8'>ما عندك مفضلة بعد<br>دوس على القلب بأي قصيدة</div>"; }
+function playSong(id){ let s=all.find(x=>x.id===id); if(!s) return; currentId=id; document.getElementById('pTitle').innerText=s.title; document.getElementById('pSub').innerText='الشاعر: '+s.poet+' • '+s.cat; document.getElementById('pFav').innerText=favs.includes(id)?'❤️':'🤍'; if(s.audio){ audio.src=s.audio; audio.play(); document.getElementById('btnPlay').innerText='⏸️'; } else { if(confirm('هاي القصيدة ما بيها ملف MP3 بعد.\nتريد تسمعها على يوتيوب الرسمي؟')){ window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(s.title+' محمد باقر الخاقاني'),'_blank'); } } render(); }
 function togglePlay(){ if(!currentId){ playSong(all[0].id); return; } if(audio.paused){ audio.play(); document.getElementById('btnPlay').innerText='⏸️'; } else { audio.pause(); document.getElementById('btnPlay').innerText='▶️'; } }
 function nextSong(){ let list=getFiltered(); if(!list.length) list=all; let curIdx=list.findIndex(x=>x.id===currentId); let next; if(isShuffle){ next=list[Math.floor(Math.random()*list.length)]; } else { next=list[(curIdx+1)%list.length]; } playSong(next.id); }
 function prevSong(){ let list=getFiltered(); if(!list.length) list=all; let curIdx=list.findIndex(x=>x.id===currentId); let prev=list[(curIdx-1+list.length)%list.length]; playSong(prev.id); }
@@ -171,23 +265,32 @@ function changeSpeed(){ speed=speed===1?1.25:speed===1.25?1.5:1; audio.playbackR
 function seek(e){ let bar=e.currentTarget; let rect=bar.getBoundingClientRect(); let p=(e.clientX-rect.left)/rect.width; audio.currentTime=p*audio.duration; }
 function toggleFav(id){ if(favs.includes(id)) favs=favs.filter(f=>f!==id); else favs.push(id); localStorage.setItem('khaqani_favs',JSON.stringify(favs)); if(id===currentId) document.getElementById('pFav').innerText=favs.includes(id)?'❤️':'🤍'; render(); }
 function toggleFavCurrent(){ if(currentId) toggleFav(currentId); }
-function playAll(shuffle){ isShuffle=shuffle; document.getElementById('btnShuffle').classList.toggle('active',shuffle); let list=getFiltered(); if(!list.length) list=all; playSong(shuffle? list[Math.floor(Math.random()*list.length)].id : list[0].id); }
+function playAll(shuffle){ isShuffle=shuffle; let list=getFiltered(); if(!list.length) list=all; playSong(shuffle? list[Math.floor(Math.random()*list.length)].id : list[0].id); }
+function playAllFav(){ let list=all.filter(x=>favs.includes(x.id)); if(!list.length){ alert('ما عندك مفضلة بعد'); return; } playSong(list[0].id); }
 function downloadCurrent(){ if(!currentId){ alert('اختار قصيدة اولاً'); return; } if(!downloaded.includes(currentId)){ downloaded.push(currentId); localStorage.setItem('khaqani_dl',JSON.stringify(downloaded)); } alert('تمت الاضافة لقائمة المحملة ⬇️'); render(); }
 function shareCurrent(){ let s=all.find(x=>x.id===currentId); if(!s){ alert('اختار قصيدة اولاً'); return; } let t='🎤 قصيدة: '+s.title+'\nالشاعر: '+s.poet+'\nأداء: محمد باقر الخاقاني'; if(navigator.share) navigator.share({text:t}); else { navigator.clipboard.writeText(t); alert('تم النسخ ✅'); } }
 function openDetail(id){ let s=all.find(x=>x.id===id||x.id===currentId); if(!s) return; currentId=s.id; document.getElementById('dTitle').innerText=s.title; document.getElementById('dMeta').innerText='الشاعر: '+s.poet+' • '+s.cat+' • '+s.year; document.getElementById('dLyrics').innerText=s.lyrics; document.getElementById('detailModal').classList.add('open'); }
 function playFromDetail(){ closeDetail(); playSong(currentId); }
 function closeDetail(){ document.getElementById('detailModal').classList.remove('open'); }
-function showPage(name,btn){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('page-'+name).classList.add('active'); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); window.scrollTo(0,0); }
 function openAdd(){ document.getElementById('addModal').classList.add('open'); }
 function closeAdd(){ document.getElementById('addModal').classList.remove('open'); }
 function handleMP3(input){ if(!input.files[0]) return; let f=input.files[0]; let r=new FileReader(); r.onload=function(e){ tempAudio=e.target.result; document.getElementById('addMsg').innerText='✅ تم اختيار: '+f.name; }; r.readAsDataURL(f); }
 function addNew(){ let t=document.getElementById('nTitle').value.trim(); if(!t){ alert('اكتب اسم القصيدة'); return; } let n={id:Date.now(),title:t,poet:document.getElementById('nPoet').value||'غير معروف',cat:document.getElementById('nCat').value,year:'اضافة من المستخدم',lyrics:document.getElementById('nLyrics').value||'الكلمات غير متوفرة',audio:tempAudio||''}; saved.push(n); all.push(n); localStorage.setItem('khaqani_extra',JSON.stringify(saved)); closeAdd(); render(); alert('تمت اضافة القصيدة ✅'); }
+// زر الرجوع بالتلفون يرجع للرئيسية مو يطلع من التطبيق
+window.addEventListener('popstate',function(){ if(currentPage!=='home') navigate('home'); });
 audio.addEventListener('timeupdate',()=>{ document.getElementById('pBar').style.width=(audio.currentTime/audio.duration*100||0)+'%'; document.getElementById('pCur').innerText=fmt(audio.currentTime); document.getElementById('pDur').innerText=fmt(audio.duration); });
 audio.addEventListener('ended',()=>{ if(!isRepeat) nextSong(); });
 audio.addEventListener('play',()=>{ document.getElementById('btnPlay').innerText='⏸️'; if('mediaSession' in navigator){ let s=all.find(x=>x.id===currentId); if(s){ navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:'محمد باقر الخاقاني',album:'طرب الخاقاني'}); } } });
 audio.addEventListener('pause',()=>{ document.getElementById('btnPlay').innerText='▶️'; });
 if('mediaSession' in navigator){ navigator.mediaSession.setActionHandler('play',()=>audio.play()); navigator.mediaSession.setActionHandler('pause',()=>audio.pause()); navigator.mediaSession.setActionHandler('nexttrack',()=>nextSong()); navigator.mediaSession.setActionHandler('previoustrack',()=>prevSong()); }
+// سحب بالاصبع للتنقل
+let touchX=null;
+document.addEventListener('touchstart',e=>{ touchX=e.touches[0].clientX; },{passive:true});
+document.addEventListener('touchend',e=>{ if(touchX===null) return; let dx=e.changedTouches[0].clientX-touchX; if(Math.abs(dx)>90){ let order=['home','fav','playlist','about']; let idx=order.indexOf(currentPage); if(dx<0 && idx<3) navigate(order[idx+1]); if(dx>0 && idx>0) navigate(order[idx-1]); } touchX=null; },{passive:true});
 render();
+// ارجع لاخر صفحة كنت بيها
+let lastPage=localStorage.getItem('khaqani_last_page');
+if(lastPage && ['home','fav','playlist','about'].includes(lastPage) && lastPage!=='home'){ navigate(lastPage); }
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
 </script>
 </body>
