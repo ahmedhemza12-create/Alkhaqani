@@ -1,0 +1,9 @@
+{
+  "name": "طرب الخاقاني",
+  "short_name": "طرب الخاقاني",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0A1B2E",
+  "theme_color": "#0A1B2E",
+  "icons": [{ "src": "icon.png.JPG", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }]
+}
